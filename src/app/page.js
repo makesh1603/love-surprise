@@ -5,15 +5,15 @@ import { motion } from "framer-motion";
 
 export default function Home() {
   const messages = [
-    "Luseyyyy... It’s been 3 beautiful years, and now our 4th year is about to begin... Every moment with you still feels like the first one. You’re my constant, my peace, my everything. ❤️",
-    "I still remember our first laugh together, our first adventure, every small moment that made us stronger. You make every day brighter, my love. 🌟",
-    "Here’s to countless more memories, endless laughter, and love that grows deeper with every year. I can’t wait to spend my life with you. 💖"
+    "Luseyyyy... ithoda love pani 3 agiduchi and now we are enter into the 4th year,i hope we can continue like this and end ❤️",
+    "starting la frd ah pesunalum apala irudhu close ah ahuku aprm love ah change agum pothu konjam different ah irudhuchi...irudhalum ne accept panathuku aprm elamey change agiduchi....thanks for all that😭❤️🌟",
+    "oct 13 enoda life change ana one day. I want to spend my life with you. 💖"
   ];
 
   const images = [
-  "/love-1.jpg",
+  "/love-3.jpg",
   "/love-2.jpg",
-  "/love-3.jpg"
+  "/love-1.jpg"
 ];
 
 
