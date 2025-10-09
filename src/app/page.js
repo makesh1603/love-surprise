@@ -25,6 +25,8 @@ export default function Home() {
   const [hearts, setHearts] = useState([]);
   const [windowSize, setWindowSize] = useState({ width: 1000, height: 800 });
   const [isSaving, setIsSaving] = useState(false);
+  const [particles, setParticles] = useState([]);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     if (page >= 0 && page < messages.length && index < messages[page].length) {
@@ -39,6 +41,17 @@ export default function Home() {
   useEffect(() => {
     // Set window size on client side only
     setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+    setIsMounted(true);
+    
+    // Generate particles once on mount
+    const generatedParticles = [...Array(20)].map((_, i) => ({
+      id: i,
+      x: Math.random() * window.innerWidth,
+      size: Math.random() * 20 + 10,
+      duration: Math.random() * 10 + 10,
+      delay: Math.random() * 5
+    }));
+    setParticles(generatedParticles);
     
     const handleResize = () => {
       setWindowSize({ width: window.innerWidth, height: window.innerHeight });
@@ -117,28 +130,30 @@ export default function Home() {
   return (
     <main className={`relative flex flex-col items-center justify-center min-h-screen text-center text-white transition-all duration-1000 overflow-hidden ${getGradient()}`}>
       {/* Floating particles background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute"
-            initial={{ x: Math.random() * windowSize.width, y: -20 }}
-            animate={{
-              y: windowSize.height + 20,
-              x: Math.random() * windowSize.width,
-              rotate: 360,
-            }}
-            transition={{
-              duration: Math.random() * 10 + 10,
-              repeat: Infinity,
-              ease: "linear",
-              delay: Math.random() * 5,
-            }}
-          >
-            <Sparkles className="text-white/20" size={Math.random() * 20 + 10} />
-          </motion.div>
-        ))}
-      </div>
+      {isMounted && (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {particles.map((particle) => (
+            <motion.div
+              key={particle.id}
+              className="absolute"
+              initial={{ x: particle.x, y: -20 }}
+              animate={{
+                y: windowSize.height + 20,
+                x: particle.x + (Math.random() - 0.5) * 200,
+                rotate: 360,
+              }}
+              transition={{
+                duration: particle.duration,
+                repeat: Infinity,
+                ease: "linear",
+                delay: particle.delay,
+              }}
+            >
+              <Sparkles className="text-white/20" size={particle.size} />
+            </motion.div>
+          ))}
+        </div>
+      )}
 
       {page === -1 ? (
         // Start Page with Beating Heart
