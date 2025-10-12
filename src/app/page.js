@@ -300,7 +300,7 @@ export default function Home() {
               transition={{ type: "spring", bounce: 0.5 }}
             >
               <p className="text-sm uppercase tracking-wider opacity-75 mb-2">Your Reply:</p>
-              <p className="font-semibold italic text-xl">"{reply}"</p>
+              <p className="font-semibold italic text-xl">{reply}</p>
               <div className="flex justify-center gap-2 mt-4">
                 <Heart size={16} fill="currentColor" className="text-red-300 animate-pulse" />
                 <Heart size={16} fill="currentColor" className="text-red-300 animate-pulse" style={{ animationDelay: '0.2s' }} />
