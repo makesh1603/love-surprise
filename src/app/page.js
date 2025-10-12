@@ -6,7 +6,7 @@ import { Heart, Sparkles, Star, Moon, Sun } from "lucide-react";
 
 export default function Home() {
   const messages = [
-    "Luseyyyy... ithoda love pani 3 agiduchi and now we are enter into the 4th year,i hope we can continue like this and end ❤️",
+    "Luseyyyy... ithoda love pani 3 years agiduchi and now we are enter into the 4th year,i hope we can continue like this and end ❤️",
     "starting la frd ah pesunalum apala irudhu close ah ahuku aprm love ah change agum pothu konjam different ah irudhuchi...irudhalum ne accept panathuku aprm elamey change agiduchi....thanks for all that😭❤️🌟",
     "oct 13 enoda life change ana one day. I want to spend my life with you. 💖"
   ];
